@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="token" content="__TOKEN__">
+<title>Twinsift</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header>
+  <h1><span class="mark" aria-hidden="true"></span>Twinsift</h1>
+  <p>Finds the twins. Keeps one. Deletes nothing.</p>
+  <button id="history-button" class="quiet">Quarantine and undo</button>
+</header>
+<main>
+  <form id="scan-form" class="card">
+    <label for="folders">Folders to scan <small>one full path per line; nothing else is looked at</small></label>
+    <textarea id="folders" rows="2" required spellcheck="false" placeholder="D:\Pictures\Holiday"></textarea>
+    <label for="prefer">Prefer to keep files in <small>optional</small></label>
+    <input id="prefer" spellcheck="false">
+    <button>Scan</button>
+  </form>
+  <p id="message" role="status" aria-live="polite"></p>
+  <progress id="progress" hidden></progress>
+
+  <section id="results" hidden>
+    <div id="summary" class="summary"></div>
+    <div class="filters">
+      <label>Type <select id="filter-kind"><option value="">All</option><option value="image">Pictures</option>
+        <option value="document">Documents</option><option value="other">Other files</option></select></label>
+      <label>Match <select id="filter-category"><option value="">All</option><option value="exact">Exact copies</option>
+        <option value="copies">Same content, altered</option><option value="similar">Similar, review</option></select></label>
+      <label>Search <input id="filter-text" type="search" placeholder="file or folder name"></label>
+      <a id="report-html" download>HTML report</a>
+      <a id="report-json" download>JSON report</a>
+    </div>
+    <details id="extras"><summary></summary><div></div></details>
+    <div id="groups"></div>
+    <button id="more" class="quiet" hidden>Show more groups</button>
+  </section>
+</main>
+
+<footer id="actionbar" hidden>
+  <span id="selection"></span>
+  <button id="tick-suggested" class="quiet">Tick suggested exact copies</button>
+  <button id="tick-none" class="quiet">Untick all</button>
+  <button id="apply">Move to quarantine</button>
+</footer>
+
+<dialog id="dialog" aria-labelledby="dialog-title">
+  <div class="dialog-head"><h2 id="dialog-title"></h2><button id="dialog-close" class="quiet">Close</button></div>
+  <div id="dialog-body"></div>
+</dialog>
+<script src="/app.js"></script>
+</body>
+</html>

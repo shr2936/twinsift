@@ -1,0 +1,4 @@
+-r requirements.txt
+reportlab>=4
+pytest>=8
+playwright==1.49.1

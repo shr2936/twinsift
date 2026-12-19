@@ -1,0 +1,10 @@
+.venv/
+models/
+data/
+sample_data/
+eval_data/
+bench_data/
+.pytest_tmp/
+__pycache__/
+docs/STUDY_NOTES.md
+_Twinsift_Quarantine/
