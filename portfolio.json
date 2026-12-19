@@ -1,0 +1,18 @@
+{
+  "title": "Twinsift",
+  "domain": "Local AI utility",
+  "repo": "twinsift",
+  "summary": "Finds copies of pictures and documents in folders you choose, and moves them to a quarantine you can undo. Runs on the CPU.",
+  "highlights": [
+    "Matches renamed, resized, rotated, cropped and watermarked pictures",
+    "Never deletes: review first, then quarantine with one-click undo",
+    "Precision and recall measured on generated test data"
+  ],
+  "stack": [
+    "Python",
+    "DINOv2",
+    "ONNX",
+    "Web UI and CLI"
+  ],
+  "image": "docs/screenshot.png"
+}
